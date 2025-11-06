@@ -1,0 +1,49 @@
+<app-header></app-header>
+<div class="card">
+    <p-table [value]="data" stripedRows [tableStyle]="{'min-width': '50rem'}">
+        <ng-template #header>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Perfil</th>
+                <th><p-button (click)="showDialog()" icon="pi pi-user" [rounded]="true" severity="info" [outlined]="true" />
+</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-user>
+            <tr>
+                <td>{{user.id_user}}</td>
+                <td>{{user.name}}</td>
+                <td>{{user.addres}}</td>
+                <td>{{user.phone}}</td>
+                <td>{{user.email}}</td>
+                <td>{{user.per_user}}</td>
+                <td>
+                    <span><p-button icon="pi pi-pencil" [rounded]="true" severity="info" [outlined]="true" /></span>
+                    <span><p-button icon="pi pi-trash" [rounded]="true" severity="danger" [outlined]="true" /></span>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+<div class="card flex justify-center">
+    <!-- <p-button (click)="showDialog()" label="Show" /> -->
+    <p-dialog header="Edit Profile" [modal]="true" [(visible)]="visible" [style]="{ width: '25rem' }">
+        <span class="p-text-secondary block mb-8">Update your information.</span>
+        <div class="flex items-center gap-4 mb-4">
+            <label for="username" class="font-semibold w-24">Username</label>
+            <input pInputText id="username" class="flex-auto" autocomplete="off" />
+        </div>
+        <div class="flex items-center gap-4 mb-8">
+            <label for="email" class="font-semibold w-24">Email</label>
+            <input pInputText id="email" class="flex-auto" autocomplete="off" />
+        </div>
+        <div class="flex justify-end gap-2">
+            <p-button label="Cancel" severity="secondary" (click)="visible = false" />
+            <p-button label="Save" (click)="visible = false" />
+        </div>
+    </p-dialog>
+</div>
